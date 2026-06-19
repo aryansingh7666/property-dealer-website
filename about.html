@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>About Us | BHARAT LUXURY</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0A1628",
+                        "tertiary-container": "#C9A84C",
+                        "surface": "#ffffff",
+                        "background": "#f8f9fa",
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "tagline-accent": ["Cormorant Garamond"],
+                        "headline-md": ["Playfair Display"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient { background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%); }
+        .glass-nav-active { background-color: rgba(10, 22, 40, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(201, 168, 76, 0.2); }
+        .glass-nav-transparent { background-color: rgba(10, 22, 40, 0.8); backdrop-filter: blur(10px); }
+        nav { transition: all 0.3s ease; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; border-color 0.3s ease; border: 1px solid transparent; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(201, 168, 76, 0.15); border-color: #C9A84C; }
+    
+        /* Mobile Touch & Typography Scaling (Rules 14 & 15) */
+        @media (max-width: 768px) {
+            h1, .font-display-lg.text-display-lg { font-size: 32px !important; line-height: 1.2; }
+            h2, .text-headline-md { font-size: 26px !important; line-height: 1.3; }
+            h3 { font-size: 20px !important; }
+            h4 { font-size: 18px !important; }
+            body, p, .text-body-md, .text-body-lg { font-size: 15px !important; line-height: 1.6 !important; letter-spacing: 0 !important; }
+            small, .text-label-sm { font-size: 13px !important; }
+            button, .font-label-sm { font-size: 15px !important; letter-spacing: 0.5px !important; }
+        }
+        
+        button, a, select, input { cursor: pointer; }
+        input { cursor: text; }
+        
+        .touch-target { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+        
+        /* Rule 15: active tap states */
+        button:active, a.button-style:active { transform: scale(0.97); transition: transform 0.1s ease; }
+        
+        /* Rule 17: Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+    
+        /* FIX 1: Responsive Logo Sizes */
+        @media (max-width: 400px) {
+            .responsive-logo { font-size: 20px !important; }
+        }
+        @media (min-width: 401px) and (max-width: 768px) {
+            .responsive-logo { font-size: 22px !important; }
+        }
+
+        /* FIX 5: Filter Chips Scroll Mask */
+        .filter-chips-container {
+            -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+            mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        }
+        
+        /* FIX 2: Expandable Call Button Animation */
+        .fab-call {
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .fab-container.active .fab-call {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+    </style>
+</head>
+<!-- BUG FIX 3 RESOLVED -->
+<body class="bg-background text-[#0A1628] font-body-md overflow-x-hidden">
+
+<!-- Navigation -->
+<nav id="main-nav" class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-20 py-4 glass-nav-transparent transition-all duration-300">
+    <a href="code.html" class="font-display-lg text-[24px] md:text-[32px] font-bold text-white tracking-tighter">BHARAT LUXURY</a>
+    <div class="hidden md:flex items-center gap-8">
+        <a class="text-white hover:text-[#C9A84C] transition-colors" href="code.html">Home</a>
+        <a class="text-white hover:text-[#C9A84C] transition-colors" href="properties.html">Properties</a>
+        <a class="text-[#C9A84C] font-bold border-b-2 border-[#C9A84C] pb-1" href="about.html">About</a>
+        <a class="text-white hover:text-[#C9A84C] transition-colors" href="contact.html">Contact</a>
+    </div>
+    <button class="hidden md:block gold-gradient text-[#0A1628] px-6 py-3 font-bold text-sm tracking-widest uppercase hover:scale-105 active:scale-95 transition-all rounded-sm shadow-md">
+        Get Free Consultation
+    </button>
+    <button id="mobile-menu-btn" class="md:hidden text-[#C9A84C] min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+    </button>
+</nav>
+
+<!-- Full Screen Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 bg-[#0A1628] z-[60] translate-x-full transition-transform duration-300 flex flex-col pt-20 px-6 pb-10">
+    <button id="close-menu-btn" class="absolute top-6 right-6 text-[#C9A84C] min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <span class="material-symbols-outlined text-[32px]">close</span>
+    </button>
+    <div class="flex flex-col items-center gap-8 mt-10">
+        <a class="font-display-lg text-[28px] text-white hover:text-[#C9A84C] transition-colors" href="code.html">Home</a>
+        <a class="font-display-lg text-[28px] text-white hover:text-[#C9A84C] transition-colors" href="properties.html">Properties</a>
+        <a class="font-display-lg text-[28px] text-[#C9A84C] underline decoration-[#C9A84C] underline-offset-8 transition-colors" href="about.html">About</a>
+        <a class="font-display-lg text-[28px] text-white hover:text-[#C9A84C] transition-colors" href="contact.html">Contact</a>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="relative pt-32 pb-16 min-h-[70vh] flex items-center bg-[#0A1628] text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" class="w-full h-full object-cover">
+    </div>
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20 relative z-10 flex flex-col md:flex-row items-center md:gap-12">
+        <!-- Section 1 -->
+        <div class="md:w-1/2" style="padding-bottom: 48px;">
+            <span class="font-tagline-accent text-[#C9A84C] text-2xl italic mb-4 block">Our Legacy</span>
+            <h1 class="font-display-lg text-4xl md:text-6xl font-bold mb-6">Trust Built on Excellence.</h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-xl">
+                For over 15 years, Bharat Luxury has been the most trusted name in India's ultra-premium real estate market, connecting discerning buyers with the nation's most prestigious addresses.
+            </p>
+        </div>
+        <!-- Section 2 -->
+        <div class="w-full md:w-1/2 flex justify-center" style="margin-top: 0;">
+            <div class="flex flex-col items-center mx-auto" style="max-width: 280px; width: 100%;">
+                <div style="width: 280px; max-width: 100%; aspect-ratio: 4/5; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); overflow: hidden; margin: 0 auto;">
+                    <img src="https://images.pexels.com/photos/3778603/pexels-photo-3778603.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Founder" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="text-center w-full">
+                    <p class="font-bold text-[#0A1628] font-display-lg" style="font-size: 20px; margin-top: 16px;">Rahul Verma</p>
+                    <p class="font-label-sm uppercase font-bold text-[#C9A84C]" style="font-size: 13px; letter-spacing: 1px; margin-top: 4px;">Founder & CEO</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-16 bg-[#0A1628] text-white">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-4xl text-[#C9A84C] mb-4">diamond</span>
+            <div class="font-display-lg text-4xl md:text-5xl font-bold mb-2 text-[#C9A84C]">₹10K+ Cr</div>
+            <div class="text-sm font-bold uppercase tracking-widest opacity-80 text-white">Sales Volume</div>
+        </div>
+        <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-4xl text-[#C9A84C] mb-4">family_restroom</span>
+            <div class="font-display-lg text-4xl md:text-5xl font-bold mb-2 text-[#C9A84C]">500+</div>
+            <div class="text-sm font-bold uppercase tracking-widest opacity-80 text-white">Happy Families</div>
+        </div>
+        <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-4xl text-[#C9A84C] mb-4">workspace_premium</span>
+            <div class="font-display-lg text-4xl md:text-5xl font-bold mb-2 text-[#C9A84C]">15+</div>
+            <div class="text-sm font-bold uppercase tracking-widest opacity-80 text-white">Years Experience</div>
+        </div>
+        <div class="flex flex-col items-center">
+            <span class="material-symbols-outlined text-4xl text-[#C9A84C] mb-4">location_city</span>
+            <div class="font-display-lg text-4xl md:text-5xl font-bold mb-2 text-[#C9A84C]">4</div>
+            <div class="text-sm font-bold uppercase tracking-widest opacity-80 text-white">Major Cities</div>
+        </div>
+    </div>
+</section>
+
+<!-- Story Section -->
+<section class="py-20 md:py-32 bg-white">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20 flex flex-col md:flex-row gap-16 items-center">
+        <div class="md:w-1/2">
+            <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" class="rounded-lg shadow-lg">
+        </div>
+        <div class="md:w-1/2">
+            <h2 class="font-display-lg text-3xl md:text-5xl font-bold text-[#0A1628] mb-6">Exclusivity. Trust. Mastery.</h2>
+            <p class="text-gray-600 mb-6 leading-relaxed text-[16px]">
+                At Bharat Luxury, we don't just sell properties; we curate legacies for India's most discerning ultra-high-net-worth individuals. With an unwavering commitment to discretion and personalized service, we provide access to off-market estates and architectural masterpieces that define the pinnacle of luxury living.
+            </p>
+            <p class="text-gray-600 mb-8 leading-relaxed text-[16px]">
+                Our dedicated advisory team operates on a strict ethos of transparency, offering unparalleled market expertise, legal diligence, and bespoke portfolio management tailored entirely to your sophisticated requirements.
+            </p>
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-[#0A1628] font-bold"><span class="material-symbols-outlined text-[#C9A84C]">verified</span> Transparency</div>
+                <div class="flex items-center gap-2 text-[#0A1628] font-bold"><span class="material-symbols-outlined text-[#C9A84C]">verified</span> Exclusivity</div>
+                <div class="flex items-center gap-2 text-[#0A1628] font-bold"><span class="material-symbols-outlined text-[#C9A84C]">verified</span> Discretion</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="py-20 bg-background">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20">
+        <div class="text-center mb-16">
+            <h2 class="font-display-lg text-3xl md:text-5xl font-bold text-[#0A1628] mb-4">Meet The Experts</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Our team of dedicated professionals brings decades of collective experience in luxury real estate.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 md:gap-8">
+            <!-- Team Member 1 -->
+            <div class="bg-white group flex flex-col mx-auto w-full max-w-[340px]" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 32px;">
+                <img src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full object-cover" style="aspect-ratio: 1/1; border-radius: 16px 16px 0 0;">
+                <div style="padding: 24px;">
+                    <h3 class="font-display-lg font-bold text-[#0A1628]" style="font-size: 20px;">Priya Sharma</h3>
+                    <p class="font-label-sm uppercase font-bold text-[#C9A84C]" style="font-size: 13px; letter-spacing: 1px; margin-top: 4px;">Head of Sales (Mumbai)</p>
+                    <p class="font-body-md text-gray-500" style="font-size: 14px; line-height: 1.6; margin-top: 12px;">Over 10 years of experience curating sea-facing properties in South Mumbai.</p>
+                </div>
+            </div>
+            <!-- Team Member 2 -->
+            <div class="bg-white group flex flex-col mx-auto w-full max-w-[340px]" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 32px;">
+                <img src="https://images.pexels.com/photos/3778603/pexels-photo-3778603.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full object-cover" style="aspect-ratio: 1/1; border-radius: 16px 16px 0 0;">
+                <div style="padding: 24px;">
+                    <h3 class="font-display-lg font-bold text-[#0A1628]" style="font-size: 20px;">Karan Malhotra</h3>
+                    <p class="font-label-sm uppercase font-bold text-[#C9A84C]" style="font-size: 13px; letter-spacing: 1px; margin-top: 4px;">Commercial Director</p>
+                    <p class="font-body-md text-gray-500" style="font-size: 14px; line-height: 1.6; margin-top: 12px;">Specialist in Grade-A commercial spaces and retail investments.</p>
+                </div>
+            </div>
+            <!-- Team Member 3 -->
+            <div class="bg-white group flex flex-col mx-auto w-full max-w-[340px]" style="border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 32px;">
+                <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full object-cover" style="aspect-ratio: 1/1; border-radius: 16px 16px 0 0;">
+                <div style="padding: 24px;">
+                    <h3 class="font-display-lg font-bold text-[#0A1628]" style="font-size: 20px;">Neha Desai</h3>
+                    <p class="font-label-sm uppercase font-bold text-[#C9A84C]" style="font-size: 13px; letter-spacing: 1px; margin-top: 4px;">Legal Head</p>
+                    <p class="font-body-md text-gray-500" style="font-size: 14px; line-height: 1.6; margin-top: 12px;">Ensuring seamless and 100% compliant transactions for our clients.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certifications / RERA -->
+<section class="py-16 bg-[#0A1628] text-white">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-20 text-center">
+        <h2 class="font-display-lg text-2xl md:text-3xl font-bold mb-8">Recognized by the Best</h2>
+        <div class="flex justify-center gap-12 opacity-70 grayscale hover:grayscale-0 transition-all duration-500">
+            <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-5xl text-[#C9A84C] mb-2">verified_user</span>
+                <span class="text-sm font-bold">RERA Registered</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-5xl text-[#C9A84C] mb-2">workspace_premium</span>
+                <span class="text-sm font-bold">CRISIL Rated</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="material-symbols-outlined text-5xl text-[#C9A84C] mb-2">gavel</span>
+                <span class="text-sm font-bold">100% Compliant</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#0A1628] text-white py-16 px-6 md:px-20 border-t border-[#C9A84C]/20">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+            <div class="font-display-lg text-2xl text-[#C9A84C] mb-6">BHARAT LUXURY</div>
+            <p class="text-gray-400 text-sm mb-6">Elevating the real estate experience for India's global citizens.</p>
+        </div>
+        <div class="footer-section border-b border-white/10 md:border-none pb-4 md:pb-0">
+<h4 class="font-bold text-[#C9A84C] mb-4 uppercase tracking-widest text-xs flex justify-between items-center cursor-pointer md:cursor-default" onclick="if(window.innerWidth<768) this.nextElementSibling.classList.toggle('hidden')">
+    Quick Links <span class="material-symbols-outlined md:hidden transition-transform duration-300">add</span>
+</h4>
+<ul class="space-y-2 text-sm text-gray-400 hidden md:block">
+<li><a href="code.html" class="hover:text-white transition-colors">Home</a></li>
+                <li><a href="properties.html" class="hover:text-white transition-colors">Properties</a></li>
+                <li><a href="about.html" class="hover:text-white transition-colors">About</a></li>
+                <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+</ul>
+</div>
+        <div>
+            <h4 class="font-bold text-[#C9A84C] mb-4 uppercase tracking-widest text-xs">Contact</h4>
+            <p class="text-gray-400 text-sm mb-2">+91 22 4500 9000</p>
+            <p class="text-gray-400 text-sm">concierge@bharatluxury.com</p>
+        </div>
+    </div>
+    <div class="max-w-[1440px] mx-auto mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+        © 2024 Bharat Luxury Estates.
+    </div>
+</footer>
+
+<script>
+    // Navigation Scroll
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 50) {
+            nav.classList.remove('glass-nav-transparent');
+            nav.classList.add('glass-nav-active');
+        } else {
+            nav.classList.add('glass-nav-transparent');
+            nav.classList.remove('glass-nav-active');
+        }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.style.transform = 'translateX(0)';
+        document.body.style.overflow = 'hidden';
+    });
+    closeMenuBtn.addEventListener('click', () => {
+        mobileMenu.style.transform = 'translateX(100%)';
+        document.body.style.overflow = '';
+    });
+</script>
+<script src="global.js"></script>
+
+<!-- Scroll to Top Button -->
+<button id="scroll-to-top" class="fixed bottom-24 right-6 w-12 h-12 rounded-full gold-gradient shadow-xl flex items-center justify-center text-[#0A1628] z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<script>
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+    if(scrollToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 400) {
+                scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Properties | BHARAT LUXURY</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0A1628",
+                        "tertiary-container": "#C9A84C",
+                        "surface": "#ffffff",
+                        "background": "#f8f9fa",
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "tagline-accent": ["Cormorant Garamond"],
+                        "headline-md": ["Playfair Display"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient { background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%); }
+        .glass-nav-active { background-color: rgba(10, 22, 40, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(201, 168, 76, 0.2); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+        .glass-nav-transparent { background-color: rgba(10, 22, 40, 0.8); backdrop-filter: blur(10px); }
+        nav { transition: all 0.3s ease; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; border: 1px solid transparent; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(201, 168, 76, 0.15); border-color: #C9A84C; }
+    
+        /* Mobile Touch & Typography Scaling (Rules 14 & 15) */
+        @media (max-width: 768px) {
+            h1, .font-display-lg.text-display-lg { font-size: 32px !important; line-height: 1.2; }
+            h2, .text-headline-md { font-size: 26px !important; line-height: 1.3; }
+            h3 { font-size: 20px !important; }
+            h4 { font-size: 18px !important; }
+            body, p, .text-body-md, .text-body-lg { font-size: 15px !important; line-height: 1.6 !important; letter-spacing: 0 !important; }
+            small, .text-label-sm { font-size: 13px !important; }
+            button, .font-label-sm { font-size: 15px !important; letter-spacing: 0.5px !important; }
+        }
+        
+        button, a, select, input { cursor: pointer; }
+        input { cursor: text; }
+        
+        .touch-target { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+        
+        /* Rule 15: active tap states */
+        button:active, a.button-style:active { transform: scale(0.97); transition: transform 0.1s ease; }
+        
+        /* Rule 17: Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, ::before, ::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+    
+        /* FIX 1: Responsive Logo Sizes */
+        @media (max-width: 400px) {
+            .responsive-logo { font-size: 20px !important; }
+        }
+        @media (min-width: 401px) and (max-width: 768px) {
+            .responsive-logo { font-size: 22px !important; }
+        }
+
+        /* FIX 5: Filter Chips Scroll Mask */
+        .filter-chips-container {
+            -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+            mask-image: linear-gradient(to right, black 85%, transparent 100%);
+        }
+        
+        /* FIX 2: Expandable Call Button Animation */
+        .fab-call {
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .fab-container.active .fab-call {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+    </style>
+</head>
+<body class="bg-background text-[#0A1628] font-body-md overflow-x-hidden">
+
+<!-- Navigation -->
+<nav id="main-nav" class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 md:px-20 py-3 glass-nav-transparent transition-all duration-300">
+    <a href="code.html" class="font-display-lg text-[24px] md:text-[32px] font-bold text-white tracking-tighter">BHARAT LUXURY</a>
+    <div class="hidden md:flex items-center gap-8">
+        <a class="text-white hover:text-[#C9A84C] transition-colors" href="code.html">Home</a>
+        <a class="text-[#C9A84C] font-bold border-b-2 border-[#C9A84C] pb-1" href="properties.html">Properties</a>
+        <a class="text-white hover:text-[#C9A84C] transition-colors" href="about.html">About</a>
+        <a class="text-white hover:text-[#C9A84C] transition-colors" href="contact.html">Contact</a>
+    </div>
+    <button class="hidden md:block gold-gradient text-[#0A1628] px-6 py-3 font-bold text-sm tracking-widest uppercase hover:scale-105 active:scale-95 transition-all rounded-sm shadow-md">
+        Get Free Consultation
+    </button>
+    <button id="mobile-menu-btn" class="md:hidden text-[#C9A84C] min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+    </button>
+</nav>
+
+<!-- Full Screen Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 bg-[#0A1628] z-[60] translate-x-full transition-transform duration-300 flex flex-col pt-20 px-6 pb-10">
+    <button id="close-menu-btn" class="absolute top-6 right-6 text-[#C9A84C] min-w-[44px] min-h-[44px] flex items-center justify-center">
+        <span class="material-symbols-outlined text-[32px]">close</span>
+    </button>
+    <div class="flex flex-col items-center gap-8 mt-10">
+        <a class="font-display-lg text-[28px] text-white hover:text-[#C9A84C] transition-colors" href="code.html">Home</a>
+        <a class="font-display-lg text-[28px] text-[#C9A84C] underline decoration-[#C9A84C] underline-offset-8 transition-colors" href="properties.html">Properties</a>
+        <a class="font-display-lg text-[28px] text-white hover:text-[#C9A84C] transition-colors" href="about.html">About</a>
+        <a class="font-display-lg text-[28px] text-white hover:text-[#C9A84C] transition-colors" href="contact.html">Contact</a>
+    </div>
+</div>
+
+<!-- Hero Banner -->
+<section class="relative pt-32 pb-16 bg-[#0A1628] text-white text-center px-4">
+    <h1 class="font-display-lg text-4xl md:text-5xl font-bold mb-4 text-[#C9A84C]">Exclusive Properties</h1>
+    <p class="text-gray-300 max-w-2xl mx-auto mb-8">Discover our curated collection of luxury estates, penthouses, and premium commercial spaces.</p>
+    
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-2 flex flex-col md:flex-row gap-2">
+        <input type="text" placeholder="Search by property name, location, or developer..." class="flex-1 border-none focus:ring-0 text-[#0A1628] px-4 py-3 bg-transparent min-h-[52px] text-[16px] w-full">
+        <button class="gold-gradient text-[#0A1628] font-bold px-8 py-3 rounded hover:opacity-90 transition-opacity">Search</button>
+    </div>
+</section>
+
+<!-- Main Listing Area -->
+<main class="max-w-[1440px] mx-auto px-4 md:px-10 lg:px-20 py-12 flex flex-col md:flex-row gap-8">
+    
+    <!-- Sidebar Filter -->
+    <aside class="hidden md:block w-full md:w-1/4 bg-white p-6 rounded-lg shadow-sm border border-gray-100 self-start sticky top-24">
+        <div class="flex justify-between items-center mb-6 border-b pb-2">
+            <h3 class="font-bold text-lg text-[#0A1628]">Filter Properties</h3>
+            <a href="#" id="clear-filters-btn" class="text-sm font-bold text-[#C9A84C] hover:underline">Clear All</a>
+        </div>
+        
+        <div class="mb-6">
+            <h4 class="font-bold text-sm text-gray-700 mb-3">Budget</h4>
+            <select id="filter-budget" class="w-full border border-gray-300 rounded p-2 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-sm text-gray-700 min-h-[52px] text-[16px] w-full">
+                <option value="">All Budgets</option>
+                <option value="Under 50 Lakhs">Under 50 Lakhs</option>
+                <option value="50L to 1 Cr">50L to 1 Cr</option>
+                <option value="1 Cr to 2 Cr">1 Cr to 2 Cr</option>
+                <option value="Above 2 Cr">Above 2 Cr</option>
+            </select>
+        </div>
+
+        <div class="mb-6">
+            <h4 class="font-bold text-sm text-gray-700 mb-3">Property Type</h4>
+            <select id="filter-type" class="w-full border border-gray-300 rounded p-2 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-sm text-gray-700 min-h-[52px] text-[16px] w-full">
+                <option value="">All Types</option>
+                <option value="Flat">Flat</option>
+                <option value="Villa">Villa</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial</option>
+            </select>
+        </div>
+        
+        <div class="mb-6">
+            <h4 class="font-bold text-sm text-gray-700 mb-3">Location</h4>
+            <select id="filter-location" class="w-full border border-gray-300 rounded p-2 focus:ring-[#C9A84C] focus:border-[#C9A84C] text-sm text-gray-700 min-h-[52px] text-[16px] w-full">
+                <option value="">All Locations</option>
+                <option value="Andheri">Andheri</option>
+                <option value="Thane">Thane</option>
+                <option value="Mira Road">Mira Road</option>
+                <option value="Powai">Powai</option>
+                <option value="BKC">BKC</option>
+                <option value="Malad">Malad</option>
+                <option value="Navi Mumbai">Navi Mumbai</option>
+                <option value="Panvel">Panvel</option>
+            </select>
+        </div>
+    </aside>
+
+    <!-- Property Grid -->
+    <div class="w-full md:w-3/4">
+        
+        <!-- Mobile Filter Chips (Rule 5) -->
+        <div class="md:hidden flex items-center justify-between mb-4">
+            <div class="flex overflow-x-auto snap-x scrollbar-hide gap-[8px] py-2 flex-nowrap items-center w-full justify-start md:justify-center filter-chips px-2 filter-chips-container" style="scrollbar-width: none;">
+                <button class="snap-start flex-shrink-0 px-[12px] py-1.5 rounded-full flex items-center justify-center border border-[#0A1628] bg-[#C9A84C] text-[#0A1628] font-bold text-[14px] whitespace-nowrap active-chip min-h-[44px]">All</button>
+                <button class="snap-start flex-shrink-0 px-[12px] py-1.5 rounded-full flex items-center justify-center border border-[#0A1628] text-[#0A1628] text-[14px] whitespace-nowrap bg-white min-h-[44px]">Flat</button>
+                <button class="snap-start flex-shrink-0 px-[12px] py-1.5 rounded-full flex items-center justify-center border border-[#0A1628] text-[#0A1628] text-[14px] whitespace-nowrap bg-white min-h-[44px]">Villa</button>
+                <button class="snap-start flex-shrink-0 px-[12px] py-1.5 rounded-full flex items-center justify-center border border-[#0A1628] text-[#0A1628] text-[14px] whitespace-nowrap bg-white min-h-[44px]">Plot</button>
+                <button class="snap-start flex-shrink-0 px-[12px] py-1.5 rounded-full flex items-center justify-center border border-[#0A1628] text-[#0A1628] text-[14px] whitespace-nowrap bg-white min-h-[44px]"><span class="md:hidden">Comm.</span><span class="hidden md:inline">Commercial</span></button>
+            </div>
+            <button id="mobile-filter-btn" class="ml-2 bg-[#0A1628] text-[#C9A84C] px-4 py-2 rounded border border-[#C9A84C] flex items-center gap-1 min-h-[44px] active:scale-95 transition-transform shrink-0 shadow-md">
+                <span class="material-symbols-outlined text-[20px]">filter_list</span> Filter
+            </button>
+        </div>
+
+        <div class="flex justify-between items-center mb-6">
+            <p class="text-gray-500 text-sm">Showing <span class="font-bold text-[#0A1628]" id="result-count">4</span> properties</p>
+            <select class="border-none bg-transparent text-sm font-bold text-[#0A1628] focus:ring-0 cursor-pointer min-h-[52px] text-[16px] w-full">
+                <option>Sort by: Recommended</option>
+                <option>Price: High to Low</option>
+                <option>Price: Low to High</option>
+                <option>Newest Listings</option>
+            </select>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="properties-grid">
+            <!-- Property Card 1 -->
+            <div class="property-card group bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm relative block" data-type="Flats" data-price="35" data-bhk="5" data-location-str="Tardeo, South Mumbai" data-title="The Imperial Edge" data-price-str="₹35 Cr" data-area="6,200 sq.ft" data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuDLT2t8m5jaiya1zOPVt3DY3EneoO38sUD2rgcPTCtd_lqeM11ydfkJP3hTsXk9hKy6psIXBcNMpHmWoh9h0sW0PgIpzSO7jm4A17mUHWB86T4bsJTizAhB7bHgzwGSnZZOaqlW_uvIorv2PTgmxKwAt1MyqVDx7kOjGW7yPqV5f7Wk42rDGyNYy9mTObh8ucxGAlMMxuhv4PiJfMZ5QCpQLTMpbQ-9tGQy8e_fWNhSJfHF-i-aYj-224-ibBhoVAhTnSSOUCKVra0">
+                <a href="property-details.html" class="block">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden">
+                        <div class="absolute top-4 right-4 z-20">
+                            <label class="bg-white/90 backdrop-blur rounded-full flex items-center justify-center cursor-pointer shadow-md z-20 hover:bg-white transition-colors" style="width: 90px; height: 32px; gap: 6px;" onclick="event.stopPropagation(); event.preventDefault(); setTimeout(()=>document.querySelector('[data-id=\'prop_1\']').click(), 10);">
+                                <input type="checkbox" class="compare-cb flex-shrink-0 text-[#0A1628] focus:ring-[#0A1628] rounded border-gray-300 cursor-pointer" style="width: 14px; height: 14px; margin: 0; min-height: 0;" data-id="prop_1">
+                                <span class="font-bold text-[#0A1628]" style="font-size: 12px; line-height: 1;">Compare</span>
+                            </label>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLT2t8m5jaiya1zOPVt3DY3EneoO38sUD2rgcPTCtd_lqeM11ydfkJP3hTsXk9hKy6psIXBcNMpHmWoh9h0sW0PgIpzSO7jm4A17mUHWB86T4bsJTizAhB7bHgzwGSnZZOaqlW_uvIorv2PTgmxKwAt1MyqVDx7kOjGW7yPqV5f7Wk42rDGyNYy9mTObh8ucxGAlMMxuhv4PiJfMZ5QCpQLTMpbQ-9tGQy8e_fWNhSJfHF-i-aYj-224-ibBhoVAhTnSSOUCKVra0" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-[#0A1628] text-[#C9A84C] text-xs font-bold px-3 py-1 rounded-sm shadow-md z-10">PREMIUM</div>
+                    </div>
+                    <div class="p-6 pb-4 pr-[32px] md:pr-6">
+                        <!-- Row 1: Title and Price -->
+<div class="flex justify-between items-start w-full gap-2 mb-2">
+    <h3 class="font-display-lg text-[18px] md:text-[20px] font-bold text-[#0A1628] property-title leading-snug whitespace-normal break-words" style="white-space: normal !important; text-overflow: clip !important; overflow: visible !important;">The Imperial Edge</h3>
+    <span class="font-label-sm text-[18px] font-bold text-[#C9A84C] property-price whitespace-nowrap flex-shrink-0">₹35 Cr</span>
+</div>
+                        <p class="text-gray-500 text-sm mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Tardeo, South Mumbai</p>
+                        <div class="flex gap-4 border-t border-gray-100 pt-4 text-sm text-gray-600">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 5 BHK</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">straighten</span> 6,200 sq.ft</span>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+            
+            <!-- Property Card 2 -->
+            <div class="property-card group bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm relative block" data-type="Flats" data-price="14" data-bhk="3" data-location-str="Bandra West" data-title="Bandra West Penthouse" data-price-str="₹14 Cr" data-area="2,800 sq.ft" data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuB53eOZwlEWnVnH4CsVnV2Ha1Iad1_CTq3YWFJBe3eogji2LloWUqPzbnZdQ4WapciGE-ICuZ2hRm9bnVz2dMa1lTEzgBqQreFwV0yYjDDh93XGE03qjgsbNek1hLpjsWG6AA2TB9RvpDRkPz6r46cN7cVcCNgI7jSWYq9mLGzreSjpOawMOKjq23MlCjUnEfL7v3S5a4ViBdNuQ7AnFZWIeckC1uN0mwvNAhYYEvtFLjLYWfNL0BLJImbKrJOh35SRvzywsmN7bho">
+                <a href="property-details.html" class="block">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden">
+                        <div class="absolute top-4 right-4 z-20">
+                            <label class="bg-white/90 backdrop-blur rounded-full flex items-center justify-center cursor-pointer shadow-md z-20 hover:bg-white transition-colors" style="width: 90px; height: 32px; gap: 6px;" onclick="event.stopPropagation(); event.preventDefault(); setTimeout(()=>document.querySelector('[data-id=\'prop_2\']').click(), 10);">
+                                <input type="checkbox" class="compare-cb flex-shrink-0 text-[#0A1628] focus:ring-[#0A1628] rounded border-gray-300 cursor-pointer" style="width: 14px; height: 14px; margin: 0; min-height: 0;" data-id="prop_2">
+                                <span class="font-bold text-[#0A1628]" style="font-size: 12px; line-height: 1;">Compare</span>
+                            </label>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB53eOZwlEWnVnH4CsVnV2Ha1Iad1_CTq3YWFJBe3eogji2LloWUqPzbnZdQ4WapciGE-ICuZ2hRm9bnVz2dMa1lTEzgBqQreFwV0yYjDDh93XGE03qjgsbNek1hLpjsWG6AA2TB9RvpDRkPz6r46cN7cVcCNgI7jSWYq9mLGzreSjpOawMOKjq23MlCjUnEfL7v3S5a4ViBdNuQ7AnFZWIeckC1uN0mwvNAhYYEvtFLjLYWfNL0BLJImbKrJOh35SRvzywsmN7bho" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-[#C9A84C] text-[#0A1628] text-xs font-bold px-3 py-1 rounded-sm shadow-md z-10">NEW LISTING</div>
+                    </div>
+                    <div class="p-6 pb-4 pr-[32px] md:pr-6">
+                        <!-- Row 1: Title and Price -->
+<div class="flex justify-between items-start w-full gap-2 mb-2">
+    <h3 class="font-display-lg text-[18px] md:text-[20px] font-bold text-[#0A1628] property-title leading-snug whitespace-normal break-words" style="white-space: normal !important; text-overflow: clip !important; overflow: visible !important;">Bandra West Penthouse</h3>
+    <span class="font-label-sm text-[18px] font-bold text-[#C9A84C] property-price whitespace-nowrap flex-shrink-0">₹14 Cr</span>
+</div>
+                        <p class="text-gray-500 text-sm mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Bandra West</p>
+                        <div class="flex gap-4 border-t border-gray-100 pt-4 text-sm text-gray-600">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 3 BHK</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">straighten</span> 2,800 sq.ft</span>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+            
+            <!-- Property Card 3 -->
+            <div class="property-card group bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm relative block" data-type="Villas" data-price="45" data-bhk="6" data-location-str="Juhu, Mumbai" data-title="Juhu Beach Villa" data-price-str="₹45 Cr" data-area="8,500 sq.ft" data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuAxOuwjHTW-Hf4zCwF_NWYcDbvuxyujetT1pZthOiVCCyxA0df5ZFW9ZEMeWSP22bZUsJeEFkMtU8qVetcPx-O603HgVP-nEXNIKNmYSlv_-FdWKJFciTy6DZaxwl91K8fq9azQJSdF8CUJPY-cSk8ATXEIvYghgYGB88rnehJEGZj0xRRgjHezEIdD1qsDVnNFPlZ08HfIWTj5QRisq1YmRLfLQszLCHCfWD26I8Um9Kwc7uJiOctEtuRdfHPU_zm97y2Z_D8sbPQ">
+                <a href="property-details.html" class="block">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden">
+                        <div class="absolute top-4 right-4 z-20">
+                            <label class="bg-white/90 backdrop-blur rounded-full flex items-center justify-center cursor-pointer shadow-md z-20 hover:bg-white transition-colors" style="width: 90px; height: 32px; gap: 6px;" onclick="event.stopPropagation(); event.preventDefault(); setTimeout(()=>document.querySelector('[data-id=\'prop_3\']').click(), 10);">
+                                <input type="checkbox" class="compare-cb flex-shrink-0 text-[#0A1628] focus:ring-[#0A1628] rounded border-gray-300 cursor-pointer" style="width: 14px; height: 14px; margin: 0; min-height: 0;" data-id="prop_3">
+                                <span class="font-bold text-[#0A1628]" style="font-size: 12px; line-height: 1;">Compare</span>
+                            </label>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxOuwjHTW-Hf4zCwF_NWYcDbvuxyujetT1pZthOiVCCyxA0df5ZFW9ZEMeWSP22bZUsJeEFkMtU8qVetcPx-O603HgVP-nEXNIKNmYSlv_-FdWKJFciTy6DZaxwl91K8fq9azQJSdF8CUJPY-cSk8ATXEIvYghgYGB88rnehJEGZj0xRRgjHezEIdD1qsDVnNFPlZ08HfIWTj5QRisq1YmRLfLQszLCHCfWD26I8Um9Kwc7uJiOctEtuRdfHPU_zm97y2Z_D8sbPQ" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-6 pb-4 pr-[32px] md:pr-6">
+                        <!-- Row 1: Title and Price -->
+<div class="flex justify-between items-start w-full gap-2 mb-2">
+    <h3 class="font-display-lg text-[18px] md:text-[20px] font-bold text-[#0A1628] property-title leading-snug whitespace-normal break-words" style="white-space: normal !important; text-overflow: clip !important; overflow: visible !important;">Juhu Beach Villa</h3>
+    <span class="font-label-sm text-[18px] font-bold text-[#C9A84C] property-price whitespace-nowrap flex-shrink-0">₹45 Cr</span>
+</div>
+                        <p class="text-gray-500 text-sm mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Juhu, Mumbai</p>
+                        <div class="flex gap-4 border-t border-gray-100 pt-4 text-sm text-gray-600">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 6 BHK</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">straighten</span> 8,500 sq.ft</span>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+            
+            <!-- Property Card 4 -->
+            <div class="property-card group bg-white rounded-lg overflow-hidden border border-gray-100 shadow-sm relative block" data-type="Flats" data-price="22" data-bhk="4" data-location-str="Worli, Mumbai" data-title="Worli Sea Face Apartment" data-price-str="₹22 Cr" data-area="4,200 sq.ft" data-image="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800">
+                <a href="property-details.html" class="block">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden">
+                        <div class="absolute top-4 right-4 z-20">
+                            <label class="bg-white/90 backdrop-blur rounded-full flex items-center justify-center cursor-pointer shadow-md z-20 hover:bg-white transition-colors" style="width: 90px; height: 32px; gap: 6px;" onclick="event.stopPropagation(); event.preventDefault(); setTimeout(()=>document.querySelector('[data-id=\'prop_4\']').click(), 10);">
+                                <input type="checkbox" class="compare-cb flex-shrink-0 text-[#0A1628] focus:ring-[#0A1628] rounded border-gray-300 cursor-pointer" style="width: 14px; height: 14px; margin: 0; min-height: 0;" data-id="prop_4">
+                                <span class="font-bold text-[#0A1628]" style="font-size: 12px; line-height: 1;">Compare</span>
+                            </label>
+                        </div>
+                        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+                    </div>
+                    <div class="p-6 pb-4 pr-[32px] md:pr-6">
+                        <!-- Row 1: Title and Price -->
+<div class="flex justify-between items-start w-full gap-2 mb-2">
+    <h3 class="font-display-lg text-[18px] md:text-[20px] font-bold text-[#0A1628] property-title leading-snug whitespace-normal break-words" style="white-space: normal !important; text-overflow: clip !important; overflow: visible !important;">Worli Sea Face Apartment</h3>
+    <span class="font-label-sm text-[18px] font-bold text-[#C9A84C] property-price whitespace-nowrap flex-shrink-0">₹22 Cr</span>
+</div>
+                        <p class="text-gray-500 text-sm mb-4 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span> Worli, Mumbai</p>
+                        <div class="flex gap-4 border-t border-gray-100 pt-4 text-sm text-gray-600">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">bed</span> 4 BHK</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">straighten</span> 4,200 sq.ft</span>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center mt-12 gap-2">
+            <button class="w-10 h-10 border border-gray-300 rounded flex items-center justify-center hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+            <button class="w-10 h-10 border border-[#C9A84C] bg-[#C9A84C] text-[#0A1628] font-bold rounded flex items-center justify-center">1</button>
+            <button class="w-10 h-10 border border-gray-300 rounded flex items-center justify-center hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors">2</button>
+            <button class="w-10 h-10 border border-gray-300 rounded flex items-center justify-center hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors">3</button>
+            <span class="flex items-end px-2">...</span>
+            <button class="w-10 h-10 border border-gray-300 rounded flex items-center justify-center hover:border-[#C9A84C] hover:text-[#C9A84C] transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+    </div>
+    
+    <!-- Sticky Compare Bar -->
+    <div id="compare-sticky-bar" class="fixed bottom-0 left-0 w-full bg-[#0A1628] text-white py-4 px-6 md:px-20 z-50 transform translate-y-full transition-transform duration-300 shadow-[0_-10px_40px_rgba(0,0,0,0.2)]">
+        <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <span class="bg-[#C9A84C] text-[#0A1628] font-bold w-10 h-10 rounded-full flex items-center justify-center" id="compare-count">0</span>
+                <span class="font-bold text-lg hidden md:inline">Properties selected for comparison</span>
+                <div class="hidden lg:flex gap-2 ml-4" id="compare-list"></div>
+            </div>
+            <div class="flex gap-4 w-full md:w-auto">
+                <a href="compare.html" class="flex-1 md:flex-none text-center bg-[#C9A84C] text-[#0A1628] font-bold px-8 py-3 rounded hover:opacity-90 transition-opacity">Compare Now</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#0A1628] text-white py-16 px-6 md:px-20 border-t border-[#C9A84C]/20">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div>
+            <div class="font-display-lg text-2xl text-[#C9A84C] mb-6">BHARAT LUXURY</div>
+            <p class="text-gray-400 text-sm mb-6">Elevating the real estate experience for India's global citizens.</p>
+        </div>
+        <div class="footer-section border-b border-white/10 md:border-none pb-4 md:pb-0">
+<h4 class="font-bold text-[#C9A84C] mb-4 uppercase tracking-widest text-xs flex justify-between items-center cursor-pointer md:cursor-default" onclick="if(window.innerWidth<768) this.nextElementSibling.classList.toggle('hidden')">
+    Quick Links <span class="material-symbols-outlined md:hidden transition-transform duration-300">add</span>
+</h4>
+<ul class="space-y-2 text-sm text-gray-400 hidden md:block">
+<li><a href="code.html" class="hover:text-white transition-colors">Home</a></li>
+                <li><a href="properties.html" class="hover:text-white transition-colors">Properties</a></li>
+                <li><a href="about.html" class="hover:text-white transition-colors">About</a></li>
+                <li><a href="contact.html" class="hover:text-white transition-colors">Contact</a></li>
+</ul>
+</div>
+        <div>
+            <h4 class="font-bold text-[#C9A84C] mb-4 uppercase tracking-widest text-xs">Contact</h4>
+            <p class="text-gray-400 text-sm mb-2">+91 22 4500 9000</p>
+            <p class="text-gray-400 text-sm">concierge@bharatluxury.com</p>
+        </div>
+    </div>
+    <div class="max-w-[1440px] mx-auto mt-12 pt-8 border-t border-gray-800 text-center text-xs text-gray-500">
+        © 2024 Bharat Luxury Estates.
+    </div>
+</footer>
+
+<script>
+    // Navigation Scroll
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 50) {
+            nav.classList.remove('glass-nav-transparent');
+            nav.classList.add('glass-nav-active');
+        } else {
+            nav.classList.add('glass-nav-transparent');
+            nav.classList.remove('glass-nav-active');
+        }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const closeMenuBtn = document.getElementById('close-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.style.transform = 'translateX(0)';
+        document.body.style.overflow = 'hidden';
+    });
+    closeMenuBtn.addEventListener('click', () => {
+        mobileMenu.style.transform = 'translateX(100%)';
+        document.body.style.overflow = '';
+    });
+</script>
+<script src="filters.js"></script>
+<script src="global.js"></script>
+
+<!-- Scroll to Top Button -->
+<button id="scroll-to-top" class="fixed bottom-24 right-6 w-12 h-12 rounded-full gold-gradient shadow-xl flex items-center justify-center text-[#0A1628] z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+<script>
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+    if(scrollToTopBtn) {
+        window.addEventListener('scroll', () => {
+            if(window.scrollY > 400) {
+                scrollToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                scrollToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+</script>
+
+
+<!-- Filter Bottom Sheet Modal (Rule 5) -->
+<div id="filter-modal" class="fixed inset-0 bg-[#0A1628]/80 z-[70] hidden opacity-0 transition-opacity duration-300">
+    <div id="filter-sheet" class="absolute bottom-0 left-0 w-full bg-white rounded-t-3xl translate-y-full transition-transform duration-300 ease-out flex flex-col max-h-[85vh]">
+        <div class="flex justify-center p-4">
+            <div class="w-12 h-1.5 bg-white/30 rounded-full cursor-pointer" id="close-filter-btn-handle"></div>
+        </div>
+        <div class="flex justify-between items-center px-6 pb-4 border-b border-gray-100">
+            <h3 class="font-display-lg text-xl font-bold text-[#0A1628]">Filters</h3>
+            <span class="material-symbols-outlined cursor-pointer text-gray-500 min-w-[44px] min-h-[44px] flex items-center justify-center active:scale-95" id="close-filter-btn">close</span>
+        </div>
+        <div class="p-6 overflow-y-auto flex-1 space-y-6">
+            <div>
+                <h4 class="font-bold text-sm text-gray-700 mb-3">Budget</h4>
+                <select class="w-full border border-gray-300 rounded focus:ring-[#C9A84C] focus:border-[#C9A84C] text-sm text-gray-700 min-h-[52px] text-[16px]">
+                    <option value="">Any Budget</option>
+                    <option value="Under ₹5 Cr">Under ₹5 Cr</option>
+                    <option value="₹5 Cr - ₹10 Cr">₹5 Cr - ₹10 Cr</option>
+                    <option value="₹10 Cr - ₹20 Cr">₹10 Cr - ₹20 Cr</option>
+                    <option value="Above ₹20 Cr">Above ₹20 Cr</option>
+                </select>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm text-gray-700 mb-3">Property Type</h4>
+                <select class="w-full border border-gray-300 rounded focus:ring-[#C9A84C] focus:border-[#C9A84C] text-sm text-gray-700 min-h-[52px] text-[16px]">
+                    <option value="">Any Type</option>
+                    <option value="Flat">Flat</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Plot">Plot</option>
+                    <option value="Commercial">Commercial</option>
+                </select>
+            </div>
+            <div>
+                <h4 class="font-bold text-sm text-gray-700 mb-3">Location</h4>
+                <select class="w-full border border-gray-300 rounded focus:ring-[#C9A84C] focus:border-[#C9A84C] text-sm text-gray-700 min-h-[52px] text-[16px]">
+                    <option value="">Any Location</option>
+                    <option value="Andheri">Andheri</option>
+                    <option value="Thane">Thane</option>
+                    <option value="Mira Road">Mira Road</option>
+                    <option value="Powai">Powai</option>
+                    <option value="BKC">BKC</option>
+                    <option value="Malad">Malad</option>
+                    <option value="Navi Mumbai">Navi Mumbai</option>
+                    <option value="Panvel">Panvel</option>
+                </select>
+            </div>
+        </div>
+        <div class="p-6 border-t border-gray-100">
+            <button id="apply-filters-btn" class="w-full bg-[#C9A84C] text-[#0A1628] font-bold py-3 rounded min-h-[52px] text-[16px] active:scale-95 transition-transform">Apply Filters</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
